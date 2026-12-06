@@ -7,7 +7,7 @@ namespace StereoImageLayers.Cs;
 
 public sealed class StereoAdjusterWindow : Window
 {
-    public const string Version = "v1.0.7";
+    public const string Version = "v1.0.8";
 
     private readonly int _layerCount;
     private readonly List<StereoLayer> _layers = new();
@@ -110,7 +110,6 @@ public sealed class StereoAdjusterWindow : Window
         _controlWindow.Activate();
         _controlWindow.RefreshControlPanel();
     }
-
     private static void CreateDefaultPlaceholder(StereoLayer layer, int index)
     {
         const int defaultW = 480;
@@ -118,22 +117,23 @@ public sealed class StereoAdjusterWindow : Window
 
         if (index == 0)
         {
-            BitmapSource? imgL = TryLoadPackResource("/Resources/Images/image1.png");
-            BitmapSource? imgR = TryLoadPackResource("/Resources/Images/image2.png");
+            BitmapSource? imgL = EmbeddedResourceHelper.LoadBitmap("Resources/Images/image1.png");
+            BitmapSource? imgR = EmbeddedResourceHelper.LoadBitmap("Resources/Images/image2.png");
 
             imgL ??= StereoDragAndDropHelper.CreateTransparentBitmap(defaultW, defaultH);
             imgR ??= StereoDragAndDropHelper.CreateTransparentBitmap(defaultW, defaultH);
 
             layer.LeftImg = imgL;
             layer.RightImg = imgR;
+            layer.CommitInitialImages();
         }
         else
         {
             layer.LeftImg = StereoDragAndDropHelper.CreateTransparentBitmap(defaultW, defaultH);
             layer.RightImg = StereoDragAndDropHelper.CreateTransparentBitmap(defaultW, defaultH);
+            layer.CommitInitialImages();
         }
     }
-
     private static BitmapSource? TryLoadPackResource(string relativePath)
     {
         try

@@ -12,8 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 任意: 初期画像を入れる場合は Resources/Images/image1.png, image2.png を配置 -->
-    <Resource Include="Resources\Images\*.png" Condition="Exists('Resources\Images')" />
+    <EmbeddedResource Include="Resources\Images\**\*" />
   </ItemGroup>
 
 </Project>

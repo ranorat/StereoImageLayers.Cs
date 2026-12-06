@@ -9,8 +9,8 @@ public sealed class LicenseDialog : Window
     public LicenseDialog(Window owner)
     {
         Title = "著作表記・ライセンス情報";
-        Width = 560;
-        Height = 420;
+        Width = 740;
+        Height = 460;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Owner = owner;
         ResizeMode = ResizeMode.CanResizeWithGrip;
@@ -35,11 +35,11 @@ public sealed class LicenseDialog : Window
         {
             Text = BuildLicenseText(),
             IsReadOnly = true,
-            TextWrapping = TextWrapping.Wrap,
+            TextWrapping = TextWrapping.NoWrap, // 1行の途中で折り返さず元の改行を維持したい場合
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
             FontFamily = new FontFamily("Consolas, Meiryo UI"),
-            FontSize = 12,
+            FontSize = 11.5,
             Padding = new Thickness(10),
             Background = new SolidColorBrush(Color.FromRgb(250, 250, 250))
         };
@@ -65,7 +65,7 @@ public sealed class LicenseDialog : Window
 
     private static string BuildLicenseText()
     {
-        return """
+        const string fallbackText = """
             【本ソフトウェア】
             StereoImageLayers.Cs
             Copyright (c) 2026 ranorat
@@ -99,7 +99,9 @@ public sealed class LicenseDialog : Window
                License: MIT License
                https://github.com/dotnet/runtime
                https://github.com/dotnet/wpf
-
             """;
+
+        return EmbeddedResourceHelper.LoadText("LICENSE.txt", fallbackText);
     }
+
 }
